@@ -1,33 +1,20 @@
-# DigiBoard Research Artifact
+# DigiBoard Artifact
 
-This repository is the entry point for the **DigiBoard: Occlusion-Free Whiteboard Digitization at the Edge** research artifact. It links the two components needed to inspect, run, and reproduce the work.
+This repository collects the code and model files for the paper *DigiBoard: Occlusion-Free Whiteboard Digitization at the Edge*. It contains only this README; the implementation lives in the two repositories below.
 
 ## Repositories
 
-| Part | Repository | Contents |
-|---|---|---|
-| iOS runtime and deployment | [Me106y/Digiboard-ios](https://github.com/Me106y/Digiboard-ios) | Native Swift / Metal / Core ML implementation of the on-device DigiBoard pipeline: camera input, portrait segmentation, temporal background restoration, image enhancement, and on-device evaluation tools. |
-| Training, configurations, and weights | [Me106y/PaddleSeg](https://github.com/Me106y/PaddleSeg) | PaddleSeg fork containing the EASPP segmentation training code, paper-specific configs, ablations, and archived checkpoints. |
+- **[Digiboard-ios](https://github.com/Me106y/Digiboard-ios)** — the native iOS implementation. It contains the Swift, Metal, and Core ML code for camera input, portrait segmentation, temporal background restoration, image enhancement, and the on-device evaluation tools.
+- **[PaddleSeg](https://github.com/Me106y/PaddleSeg)** — a PaddleSeg fork with the training code, paper-specific configurations, ablation settings, and saved checkpoints used for the segmentation experiments.
 
-## Where to start
+## Running the code
 
-### Run the iOS system
+The iOS build and test commands are in the [Digiboard-ios README](https://github.com/Me106y/Digiboard-ios#readme). The repository also includes a recorded whiteboard clip for testing without a camera.
 
-Follow the [Digiboard-ios README](https://github.com/Me106y/Digiboard-ios#readme) for the Xcode project, build and test commands, sample video, and runtime-resource instrumentation.
+For training and evaluation, the [paper configuration index](https://github.com/Me106y/PaddleSeg/blob/main/configs/paper/README.md) maps each row of the comparison and ablation tables to a configuration and its measured mIoU. The checkpoints currently included in the fork are under [`weights/`](https://github.com/Me106y/PaddleSeg/tree/main/weights).
 
-### Inspect or reproduce the training results
+The PP-HumanSeg14K dataset is not redistributed here. Download it separately according to its original distribution terms before running training or validation.
 
-In [Me106y/PaddleSeg](https://github.com/Me106y/PaddleSeg), start with:
+## Licenses
 
-- [Paper table-to-config map](https://github.com/Me106y/PaddleSeg/blob/main/configs/paper/README.md) — comparison and ablation configurations with their reported mIoU values;
-- [Checkpoint archive](https://github.com/Me106y/PaddleSeg/blob/main/weights/README.md) — available weights and their structure checks;
-- [Experiment runbook](https://github.com/Me106y/PaddleSeg/blob/main/docs/experiment-runbook.md) — environment, validation commands, and known limits of the current archive.
-
-The PP-HumanSeg14K dataset is not redistributed here; prepare it according to its original distribution terms before running training or validation.
-
-## License
-
-Each linked repository keeps its own license:
-
-- [Digiboard-ios](https://github.com/Me106y/Digiboard-ios/blob/main/LICENSE): **GPL-3.0**;
-- [PaddleSeg](https://github.com/Me106y/PaddleSeg/blob/main/LICENSE): **Apache-2.0**.
+The repositories keep separate licenses: Digiboard-ios is released under [GPL-3.0](https://github.com/Me106y/Digiboard-ios/blob/main/LICENSE), and PaddleSeg is released under [Apache-2.0](https://github.com/Me106y/PaddleSeg/blob/main/LICENSE).
